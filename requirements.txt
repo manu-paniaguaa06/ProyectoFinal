@@ -1,0 +1,7 @@
+streamlit>=1.50
+pandas>=2.2
+numpy
+plotly>=6.0
+supabase>=2.0
+python-dotenv
+anthropic>=2.16

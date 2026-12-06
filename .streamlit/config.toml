@@ -1,0 +1,40 @@
+# Sin "base": la app sigue el modo claro/oscuro del sistema, como las apps de Apple.
+[theme]
+showWidgetBorder = true
+baseRadius = "0.75rem"
+font = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, sans-serif'
+headingFont = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, sans-serif'
+
+[theme.light]
+primaryColor = "#007AFF"
+backgroundColor = "#F5F5F7"
+secondaryBackgroundColor = "#EDEDF0"
+textColor = "#1D1D1F"
+borderColor = "#E3E3E8"
+
+[theme.light.sidebar]
+backgroundColor = "#EEEEF2"
+secondaryBackgroundColor = "#F2F2F7"
+textColor = "#1D1D1F"
+borderColor = "#DCDCE2"
+primaryColor = "#007AFF"
+
+[theme.dark]
+primaryColor = "#0A84FF"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#1C1C1E"
+textColor = "#F5F5F7"
+borderColor = "#38383A"
+
+[theme.dark.sidebar]
+backgroundColor = "#1C1C1E"
+secondaryBackgroundColor = "#3A3A3C"
+textColor = "#F5F5F7"
+borderColor = "#38383A"
+primaryColor = "#0A84FF"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
