@@ -1,0 +1,40 @@
+﻿componente,descripcion,valor o modelo,va en la placa
+U1,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32,si
+U2,"Controlador de motores, breakout",TB6612FNG,si
+U3,Módulo de pH con electrodo y conector BNC,PH014 generico,"no, se conecta por bornera o cable"
+U4,Módulo de turbidez con sonda óptica,"3.3 a 5 V, 40 mA","no, se conecta por bornera o cable"
+U5,Módulo de conductividad TDS con sonda,Solviora TDS,"no, se conecta por bornera o cable"
+U6,"Sonda de temperatura impermeable, cable de 1 m",DS18B20,"no, se conecta por bornera o cable"
+U7,Módulo de temperatura y humedad ambiental (opcional),DHT11,"no, se conecta por bornera o cable"
+J1,Bornera de 2 posiciones: alimentación lógica 5 V,Bornera 5 mm,si
+J2,Bornera de 2 posiciones: alimentación de motores 5 V,Bornera 5 mm,si
+J3,Bornera de 3 posiciones: sensor de pH,Bornera 5 mm,si
+J4,Bornera de 3 posiciones: sensor de turbidez,Bornera 5 mm,si
+J5,Bornera de 3 posiciones: sensor TDS,Bornera 5 mm,si
+J6,Bornera de 3 posiciones: DHT11,Bornera 5 mm,si
+J7,Bornera de 3 posiciones: DS18B20,Bornera 5 mm,si
+R1,"Divisor de pH, resistencia superior",10 kΩ,si
+R2,"Divisor de pH, resistencia inferior",15 kΩ,si
+R3,"Divisor de turbidez, resistencia superior",10 kΩ,si
+R4,"Divisor de turbidez, resistencia inferior",15 kΩ,si
+R5,"Divisor de TDS, resistencia superior",10 kΩ,si
+R6,"Divisor de TDS, resistencia inferior",15 kΩ,si
+R7,Pull-up del DS18B20,4.7 kΩ,si
+R8,Pull-up del DHT11,10 kΩ,si
+R9,Pull-down de STBY,10 kΩ,si
+R10,Resistencia del LED verde,470 Ω,si
+R11,Resistencia del LED azul,470 Ω,si
+R12,Resistencia del LED amarillo,470 Ω,si
+C1,Desacoplamiento de +5V,100 nF,si
+C2,Desacoplamiento de VCC del TB6612FNG,100 nF,si
+C3,"Filtro de VM, electrolítico",470 µF,si
+C4,Desacoplamiento de VM,100 nF,si
+C5,Filtro de la entrada de pH,100 nF,si
+C6,Filtro de la entrada de turbidez,100 nF,si
+C7,Filtro de la entrada de TDS,100 nF,si
+D1,LED verde: funcionamiento,LED 5 mm verde,si
+D2,LED azul: conexión WiFi,LED 5 mm azul,si
+D3,LED amarillo: conexión con la base de datos,LED 5 mm amarillo,si
+SW1,Pulsador de 4 terminales,Pulsador 6 x 6 mm,si
+M1,Motor izquierdo con caja reductora,"DC 3 a 6 V, 110 RPM","no, se conecta por bornera o cable"
+M2,Motor derecho con caja reductora,"DC 3 a 6 V, 110 RPM","no, se conecta por bornera o cable"

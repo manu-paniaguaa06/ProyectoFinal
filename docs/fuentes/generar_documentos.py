@@ -108,11 +108,11 @@ class Lienzo:
 SENSORES = [
     ("Temperatura · DS18B20", "Digital, bus OneWire. Pull-up de 4.7 kΩ de DATA a 3V3.",
      "Rojo VCC · Negro GND · Amarillo DATA", "GPIO 4"),
-    ("pH · Módulo analógico con electrodo", "Salida analógica: el voltaje sube cuando el pH baja.",
+    ("pH · PH014 con electrodo", "Salida analógica: el voltaje sube cuando el pH baja.",
      "VCC · GND · Po (salida)", "GPIO 34"),
-    ("Turbidez · Sensor analógico", "Salida analógica: entre más turbia el agua, menor voltaje.",
-     "VCC · GND · Salida analógica", "GPIO 35"),
-    ("Conductividad · Gravity TDS", "Salida analógica de 0 a 2.3 V.",
+    ("Turbidez · módulo de 3.3 a 5 V", "Salida analógica: entre más turbia el agua, menor voltaje.",
+     "GND · OUT · VCC (en ese orden)", "GPIO 35"),
+    ("Conductividad · TDS Solviora", "Salida analógica de la sonda TDS.",
      "VCC · GND · A (salida)", "GPIO 33"),
 ]
 
@@ -382,27 +382,45 @@ def booklet(ruta: Path, diagrama_png: Path):
                "ESP32, que sigue funcionando con el WiFi encendido."))
     h.append(tabla([
         ["COMPONENTE", "QUÉ HACE", "PIN"],
-        ["ESP32 (tarjeta de desarrollo)", "Lee los sensores, se conecta por WiFi y manda las lecturas.", "—"],
-        ["Sensor de temperatura DS18B20, sumergible", "Temperatura en °C por el bus digital OneWire.", "GPIO 4"],
-        ["Módulo analógico de pH con electrodo", "Voltaje que el firmware convierte a pH.", "GPIO 34"],
-        ["Sensor analógico de turbidez", "Lectura del ADC que el panel convierte a NTU.", "GPIO 35"],
-        ["Sensor Gravity TDS (DFRobot)", "Voltaje que el panel convierte a µS/cm y a sólidos disueltos.", "GPIO 33"],
+        ["ESP32 NodeMCU (ESP32-WROOM-32), WiFi y Bluetooth 4.2", "Lee los sensores, se conecta por WiFi y manda las lecturas.", "—"],
+        ["Sensor de temperatura DS18B20 impermeable, cable de 1 m", "Temperatura en °C por el bus digital OneWire.", "GPIO 4"],
+        ["Sensor de pH PH014 genérico, con electrodo", "Voltaje que el firmware convierte a pH.", "GPIO 34"],
+        ["Sensor de turbidez de 3.3 a 5 V, 40 mA", "Lectura del ADC que el panel convierte a NTU.", "GPIO 35"],
+        ["Sensor de conductividad TDS Solviora", "Voltaje que el panel convierte a µS/cm y a sólidos disueltos.", "GPIO 33"],
         ["Protoboard y cables", "Montaje del prototipo.", "—"],
     ], [180, 252, 60]))
     h.append(figura(diagrama_png, "Figura 2. Diagrama de conexiones del prototipo en protoboard. También "
                                   "está en el repositorio como docs/diagrama_conexiones.pdf."))
 
-    h.append(P("Calibración y conversiones", "h2"))
-    h.append(lista([
+    h.append(P("Diseño V1.0 para PCB", "h2"))
+    h.append(P("Para la siguiente etapa se diseñó una placa sobre dos placas perforadas unidas, con el ESP32 al "
+               "centro. Agrega el controlador TB6612FNG con dos motores de 3 a 6 V para que el robot se mueva, "
+               "tres LEDs de estado (funcionamiento, WiFi y base de datos), un pulsador y un DHT11 opcional para "
+               "la temperatura y humedad del ambiente. Cada entrada analógica lleva un divisor de 10 kΩ y 15 kΩ "
+               "con un capacitor de 100 nF, para que una señal de 5 V llegue como 3.0 V al ESP32. La lógica, los "
+               "motores y los 3.3 V van por líneas separadas y solo comparten la tierra."))
+    h.append(P("Los dos diagramas salen de una sola lista de conexiones (docs/pcb/HYDRA_AI_netlist_V1.0.csv) y "
+               "un script comprueba que los dos dibujos produzcan exactamente esas conexiones. Este diseño todavía "
+               "no está armado: el prototipo que funciona hoy es el de la Figura 2. Al pasar a esta placa, la "
+               "turbidez cambia de GPIO 35 a GPIO 32 y el firmware tiene que compensar los divisores."))
+    pcb = RAIZ / "docs" / "pcb"
+    h.append(figura(pcb / "HYDRA_AI_diagrama_cableado_V1.0.png",
+                    "Figura 3. Diagrama de cableado del diseño V1.0. En alta resolución en "
+                    "docs/pcb/HYDRA_AI_diagrama_cableado_V1.0.pdf."))
+    h.append(figura(pcb / "HYDRA_AI_esquematico_V1.0.png",
+                    "Figura 4. Esquemático electrónico del diseño V1.0, con las mismas conexiones. En alta "
+                    "resolución en docs/pcb/HYDRA_AI_esquematico_V1.0.pdf."))
+
+    h.append(KeepTogether([P("Calibración y conversiones", "h2"), lista([
         "<b>pH.</b> Calibración en dos puntos con soluciones de pH 7 y pH 4, que dieron 1.551 V y 1.960 V. "
         "El pH se calcula con la recta entre esos dos puntos: pH = 7 + (4 − 7) · (V − 1.551) / (1.960 − 1.551).",
         "<b>Turbidez.</b> Recta entre dos referencias del ADC: 2900 para agua clara (0 NTU) y 1500 para "
         "1000 NTU. Los valores negativos se toman como cero.",
-        "<b>Conductividad.</b> Curva del sensor Gravity TDS, EC = 133.42·V³ − 255.86·V² + 857.39·V, con "
+        "<b>Conductividad.</b> Curva de los sensores tipo Gravity TDS, EC = 133.42·V³ − 255.86·V² + 857.39·V, con "
         "compensación de temperatura a 25 °C (2 % por °C). Los sólidos disueltos totales se estiman como "
         "SDT = 0.5 · EC.",
         "<b>Ruido.</b> Cada lectura analógica es el promedio de 20 muestras tomadas cada 20 ms.",
-    ]))
+    ])]))
 
     h.append(P("5. Software", "h1"))
     h.append(P("Firmware del robot", "h2"))
@@ -455,17 +473,17 @@ def booklet(ruta: Path, diagrama_png: Path):
     h.append(P("La cadena completa funciona: el robot lee los cuatro sensores, cada lectura llega a la nube, "
                "el panel la evalúa contra la norma y el análisis con IA genera su diagnóstico."))
     h.append(figura(img / "01_panel_datos_reales_claro.png",
-                    "Figura 3. Panel con la última lectura real del robot esp32_001, del 2 de diciembre de 2026, "
+                    "Figura 5. Panel con la última lectura real del robot esp32_001, del 2 de diciembre de 2026, "
                     "evaluada para consumo humano. La turbidez sale fuera de norma; la calibración de ese "
                     "sensor sigue en desarrollo.", recorte_alto=0.72))
     h.append(figura(img / "04_tendencias.png",
-                    "Figura 4. Pestaña Tendencias con datos de demostración: cumplimiento del periodo y "
+                    "Figura 6. Pestaña Tendencias con datos de demostración: cumplimiento del periodo y "
                     "gráfica de cada parámetro con la franja del rango permitido.", ancho=340, recorte_alto=0.5))
     h.append(figura(img / "06_alertas.png",
-                    "Figura 5. Pestaña Alertas con datos de demostración: cada evento fuera de norma con su "
+                    "Figura 7. Pestaña Alertas con datos de demostración: cada evento fuera de norma con su "
                     "horario, duración y valor más alto.", ancho=400))
     h.append(figura(img / "08_analisis_ia.png",
-                    "Figura 6. Análisis con IA sobre datos de demostración: semáforo, hallazgos por parámetro "
+                    "Figura 8. Análisis con IA sobre datos de demostración: semáforo, hallazgos por parámetro "
                     "y recomendaciones.", ancho=400, recorte_alto=0.45))
 
     h.append(P("7. Alcances y trabajo futuro", "h1"))
@@ -474,6 +492,8 @@ def booklet(ruta: Path, diagrama_png: Path):
                "DBO5, DQO, sólidos suspendidos, coliformes fecales y E. coli. Lo que sigue:"))
     h.append(lista([
         "Calibración final de los sensores de pH y turbidez, en sitio.",
+        "Armar la placa del diseño V1.0 y actualizar el firmware: turbidez en GPIO 32, compensación de los "
+        "divisores y control de motores, LEDs y pulsador.",
         "Navegación del robot con dos motores, para medir en distintos puntos del cuerpo de agua.",
         "Alertas al celular cuando una lectura sale de norma.",
         "Acciones correctivas propuestas por la IA que solo se ejecuten si el usuario las autoriza desde el panel.",

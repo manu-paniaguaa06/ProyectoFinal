@@ -1,0 +1,123 @@
+﻿red,componente,pin,descripcion,valor
++5V,J1,1,Bornera de 2 posiciones: alimentación lógica 5 V,Bornera 5 mm
++5V,U1,VIN,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
++5V,C1,1,Desacoplamiento de +5V,100 nF
++5V,J3,3,Bornera de 3 posiciones: sensor de pH,Bornera 5 mm
++5V,J4,3,Bornera de 3 posiciones: sensor de turbidez,Bornera 5 mm
++5V,J5,3,Bornera de 3 posiciones: sensor TDS,Bornera 5 mm
++5V,U3,VCC,Módulo de pH con electrodo y conector BNC,PH014 generico
++5V,U4,VCC,Módulo de turbidez con sonda óptica,"3.3 a 5 V, 40 mA"
++5V,U5,VCC,Módulo de conductividad TDS con sonda,Solviora TDS
++3V3,U1,3V3,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
++3V3,U2,VCC,"Controlador de motores, breakout",TB6612FNG
++3V3,C2,1,Desacoplamiento de VCC del TB6612FNG,100 nF
++3V3,R7,2,Pull-up del DS18B20,4.7 kΩ
++3V3,R8,2,Pull-up del DHT11,10 kΩ
++3V3,J6,3,Bornera de 3 posiciones: DHT11,Bornera 5 mm
++3V3,J7,3,Bornera de 3 posiciones: DS18B20,Bornera 5 mm
++3V3,U6,VCC,"Sonda de temperatura impermeable, cable de 1 m",DS18B20
++3V3,U7,VCC,Módulo de temperatura y humedad ambiental (opcional),DHT11
++5V_MOT,J2,1,Bornera de 2 posiciones: alimentación de motores 5 V,Bornera 5 mm
++5V_MOT,U2,VM,"Controlador de motores, breakout",TB6612FNG
++5V_MOT,C3,1,"Filtro de VM, electrolítico",470 µF
++5V_MOT,C4,1,Desacoplamiento de VM,100 nF
+GND,J1,2,Bornera de 2 posiciones: alimentación lógica 5 V,Bornera 5 mm
+GND,J2,2,Bornera de 2 posiciones: alimentación de motores 5 V,Bornera 5 mm
+GND,U1,GND1,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+GND,U1,GND2,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+GND,U2,GND1,"Controlador de motores, breakout",TB6612FNG
+GND,U2,GND2,"Controlador de motores, breakout",TB6612FNG
+GND,U2,GND3,"Controlador de motores, breakout",TB6612FNG
+GND,C1,2,Desacoplamiento de +5V,100 nF
+GND,C2,2,Desacoplamiento de VCC del TB6612FNG,100 nF
+GND,C3,2,"Filtro de VM, electrolítico",470 µF
+GND,C4,2,Desacoplamiento de VM,100 nF
+GND,C5,2,Filtro de la entrada de pH,100 nF
+GND,C6,2,Filtro de la entrada de turbidez,100 nF
+GND,C7,2,Filtro de la entrada de TDS,100 nF
+GND,R2,2,"Divisor de pH, resistencia inferior",15 kΩ
+GND,R4,2,"Divisor de turbidez, resistencia inferior",15 kΩ
+GND,R6,2,"Divisor de TDS, resistencia inferior",15 kΩ
+GND,R9,2,Pull-down de STBY,10 kΩ
+GND,D1,K,LED verde: funcionamiento,LED 5 mm verde
+GND,D2,K,LED azul: conexión WiFi,LED 5 mm azul
+GND,D3,K,LED amarillo: conexión con la base de datos,LED 5 mm amarillo
+GND,SW1,3,Pulsador de 4 terminales,Pulsador 6 x 6 mm
+GND,SW1,4,Pulsador de 4 terminales,Pulsador 6 x 6 mm
+GND,J3,2,Bornera de 3 posiciones: sensor de pH,Bornera 5 mm
+GND,J4,2,Bornera de 3 posiciones: sensor de turbidez,Bornera 5 mm
+GND,J5,2,Bornera de 3 posiciones: sensor TDS,Bornera 5 mm
+GND,J6,2,Bornera de 3 posiciones: DHT11,Bornera 5 mm
+GND,J7,2,Bornera de 3 posiciones: DS18B20,Bornera 5 mm
+GND,U3,GND,Módulo de pH con electrodo y conector BNC,PH014 generico
+GND,U4,GND,Módulo de turbidez con sonda óptica,"3.3 a 5 V, 40 mA"
+GND,U5,GND,Módulo de conductividad TDS con sonda,Solviora TDS
+GND,U6,GND,"Sonda de temperatura impermeable, cable de 1 m",DS18B20
+GND,U7,GND,Módulo de temperatura y humedad ambiental (opcional),DHT11
+PH_AO,J3,1,Bornera de 3 posiciones: sensor de pH,Bornera 5 mm
+PH_AO,U3,AO,Módulo de pH con electrodo y conector BNC,PH014 generico
+PH_AO,R1,1,"Divisor de pH, resistencia superior",10 kΩ
+PH_ADC,R1,2,"Divisor de pH, resistencia superior",10 kΩ
+PH_ADC,R2,1,"Divisor de pH, resistencia inferior",15 kΩ
+PH_ADC,C5,1,Filtro de la entrada de pH,100 nF
+PH_ADC,U1,D34,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+TURB_AO,J4,1,Bornera de 3 posiciones: sensor de turbidez,Bornera 5 mm
+TURB_AO,U4,OUT,Módulo de turbidez con sonda óptica,"3.3 a 5 V, 40 mA"
+TURB_AO,R3,1,"Divisor de turbidez, resistencia superior",10 kΩ
+TURB_ADC,R3,2,"Divisor de turbidez, resistencia superior",10 kΩ
+TURB_ADC,R4,1,"Divisor de turbidez, resistencia inferior",15 kΩ
+TURB_ADC,C6,1,Filtro de la entrada de turbidez,100 nF
+TURB_ADC,U1,D32,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+TDS_AO,J5,1,Bornera de 3 posiciones: sensor TDS,Bornera 5 mm
+TDS_AO,U5,A,Módulo de conductividad TDS con sonda,Solviora TDS
+TDS_AO,R5,1,"Divisor de TDS, resistencia superior",10 kΩ
+TDS_ADC,R5,2,"Divisor de TDS, resistencia superior",10 kΩ
+TDS_ADC,R6,1,"Divisor de TDS, resistencia inferior",15 kΩ
+TDS_ADC,C7,1,Filtro de la entrada de TDS,100 nF
+TDS_ADC,U1,D33,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+DHT_DATA,J6,1,Bornera de 3 posiciones: DHT11,Bornera 5 mm
+DHT_DATA,U7,DATA,Módulo de temperatura y humedad ambiental (opcional),DHT11
+DHT_DATA,R8,1,Pull-up del DHT11,10 kΩ
+DHT_DATA,U1,D22,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+DS_DATA,J7,1,Bornera de 3 posiciones: DS18B20,Bornera 5 mm
+DS_DATA,U6,DATA,"Sonda de temperatura impermeable, cable de 1 m",DS18B20
+DS_DATA,R7,1,Pull-up del DS18B20,4.7 kΩ
+DS_DATA,U1,D4,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+AIN1,U1,D25,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+AIN1,U2,AIN1,"Controlador de motores, breakout",TB6612FNG
+AIN2,U1,D26,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+AIN2,U2,AIN2,"Controlador de motores, breakout",TB6612FNG
+PWMA,U1,D27,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+PWMA,U2,PWMA,"Controlador de motores, breakout",TB6612FNG
+BIN1,U1,D14,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+BIN1,U2,BIN1,"Controlador de motores, breakout",TB6612FNG
+BIN2,U1,D16,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+BIN2,U2,BIN2,"Controlador de motores, breakout",TB6612FNG
+PWMB,U1,D17,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+PWMB,U2,PWMB,"Controlador de motores, breakout",TB6612FNG
+STBY,U1,D13,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+STBY,U2,STBY,"Controlador de motores, breakout",TB6612FNG
+STBY,R9,1,Pull-down de STBY,10 kΩ
+MOT_A1,U2,AO1,"Controlador de motores, breakout",TB6612FNG
+MOT_A1,M1,1,Motor izquierdo con caja reductora,"DC 3 a 6 V, 110 RPM"
+MOT_A2,U2,AO2,"Controlador de motores, breakout",TB6612FNG
+MOT_A2,M1,2,Motor izquierdo con caja reductora,"DC 3 a 6 V, 110 RPM"
+MOT_B1,U2,BO1,"Controlador de motores, breakout",TB6612FNG
+MOT_B1,M2,1,Motor derecho con caja reductora,"DC 3 a 6 V, 110 RPM"
+MOT_B2,U2,BO2,"Controlador de motores, breakout",TB6612FNG
+MOT_B2,M2,2,Motor derecho con caja reductora,"DC 3 a 6 V, 110 RPM"
+LED_VERDE,U1,D18,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+LED_VERDE,R10,1,Resistencia del LED verde,470 Ω
+LED_VERDE_A,R10,2,Resistencia del LED verde,470 Ω
+LED_VERDE_A,D1,A,LED verde: funcionamiento,LED 5 mm verde
+LED_AZUL,U1,D19,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+LED_AZUL,R11,1,Resistencia del LED azul,470 Ω
+LED_AZUL_A,R11,2,Resistencia del LED azul,470 Ω
+LED_AZUL_A,D2,A,LED azul: conexión WiFi,LED 5 mm azul
+LED_AMARILLO,U1,D23,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+LED_AMARILLO,R12,1,Resistencia del LED amarillo,470 Ω
+LED_AMARILLO_A,R12,2,Resistencia del LED amarillo,470 Ω
+LED_AMARILLO_A,D3,A,LED amarillo: conexión con la base de datos,LED 5 mm amarillo
+BOTON,U1,D21,"Tarjeta de desarrollo ESP32 DevKit V1, 30 pines",ESP32-WROOM-32
+BOTON,SW1,1,Pulsador de 4 terminales,Pulsador 6 x 6 mm
+BOTON,SW1,2,Pulsador de 4 terminales,Pulsador 6 x 6 mm

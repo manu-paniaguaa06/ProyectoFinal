@@ -21,7 +21,10 @@ Proyecto final · Tecnológico de Monterrey · Diciembre de 2026
 | Presentación final (la última filmina identifica al equipo) | [`presentacion/HYDRA AI · Propuesta de piloto.pdf`](<presentacion/HYDRA AI · Propuesta de piloto.pdf>) |
 | Video del prototipo funcionando | [`videos/`](videos/) |
 | Programa del robot (ESP32) | [`robot_4_sensores_supabase.ino`](robot_4_sensores_supabase.ino) |
-| Diagrama de conexiones del protoboard | [`docs/diagrama_conexiones.pdf`](docs/diagrama_conexiones.pdf) y [`.png`](docs/diagrama_conexiones.png) |
+| Diagrama de conexiones del prototipo en protoboard | [`docs/diagrama_conexiones.pdf`](docs/diagrama_conexiones.pdf) y [`.png`](docs/diagrama_conexiones.png) |
+| Diseño V1.0 para PCB: diagrama de cableado | [`docs/pcb/HYDRA_AI_diagrama_cableado_V1.0.pdf`](docs/pcb/HYDRA_AI_diagrama_cableado_V1.0.pdf) y [`.png`](docs/pcb/HYDRA_AI_diagrama_cableado_V1.0.png) |
+| Diseño V1.0 para PCB: esquemático electrónico | [`docs/pcb/HYDRA_AI_esquematico_V1.0.pdf`](docs/pcb/HYDRA_AI_esquematico_V1.0.pdf) y [`.png`](docs/pcb/HYDRA_AI_esquematico_V1.0.png) |
+| Diseño V1.0 para PCB: lista de conexiones y de materiales | [`docs/pcb/HYDRA_AI_netlist_V1.0.csv`](docs/pcb/HYDRA_AI_netlist_V1.0.csv), [`docs/pcb/HYDRA_AI_BOM_V1.0.csv`](docs/pcb/HYDRA_AI_BOM_V1.0.csv) |
 | Panel web: página principal | [`Dashboard.py`](Dashboard.py) |
 | Panel web: conexión a Supabase, conversión de lecturas y datos de demostración | [`datos.py`](datos.py) |
 | Panel web: límites de cada norma y calibración de los sensores | [`normas.py`](normas.py) |
@@ -29,7 +32,8 @@ Proyecto final · Tecnológico de Monterrey · Diciembre de 2026
 | Panel web: colores y estilos | [`estilo.py`](estilo.py) |
 | Capturas del panel | [`imagenes/`](imagenes/) |
 | Dependencias y configuración | [`requirements.txt`](requirements.txt), [`.env.example`](.env.example), [`.streamlit/config.toml`](.streamlit/config.toml) |
-| Script que genera el Booklet, el diagrama y la filmina del equipo | [`docs/fuentes/generar_documentos.py`](docs/fuentes/generar_documentos.py) |
+| Script que genera el Booklet, el diagrama del protoboard y la filmina del equipo | [`docs/fuentes/generar_documentos.py`](docs/fuentes/generar_documentos.py) |
+| Script que genera y verifica el diseño V1.0 | [`docs/fuentes/generar_diseno_v1.py`](docs/fuentes/generar_diseno_v1.py), con la lista única de conexiones en [`docs/fuentes/redes_v1.py`](docs/fuentes/redes_v1.py) |
 
 Pendiente: las hojas de datos del ESP32 y de los sensores van en `docs/hojas_de_datos/`.
 
@@ -43,14 +47,25 @@ Es una alerta temprana: no sustituye el análisis de un laboratorio acreditado.
 
 ## Conexiones del robot
 
-El prototipo está armado en protoboard. Detalle en el [diagrama de conexiones](docs/diagrama_conexiones.pdf).
+El prototipo que funciona hoy está armado en protoboard. Detalle en el [diagrama de conexiones](docs/diagrama_conexiones.pdf).
 
-| Sensor | Pin del ESP32 |
-|---|---|
-| Temperatura DS18B20 (OneWire, pull-up de 4.7 kΩ a 3V3) | GPIO 4 |
-| Módulo de pH (salida analógica) | GPIO 34 |
-| Turbidez (salida analógica) | GPIO 35 |
-| Conductividad, Gravity TDS (salida analógica) | GPIO 33 |
+| Componente | Modelo | Pin del ESP32 |
+|---|---|---|
+| Tarjeta | ESP32 NodeMCU (ESP32-WROOM-32), WiFi y Bluetooth 4.2 | — |
+| Temperatura (OneWire, pull-up de 4.7 kΩ a 3V3) | DS18B20 impermeable, cable de 1 m | GPIO 4 |
+| pH (salida analógica) | PH014 genérico con electrodo | GPIO 34 |
+| Turbidez (salida analógica; pines GND, OUT, VCC) | Módulo de 3.3 a 5 V, 40 mA | GPIO 35 |
+| Conductividad (salida analógica) | TDS Solviora | GPIO 33 |
+
+## Diseño V1.0 para PCB
+
+Siguiente versión, todavía sin armar: el ESP32 al centro de dos placas perforadas, con el controlador TB6612FNG y dos motores, tres LEDs de estado, un pulsador, un DHT11 opcional y un divisor 10 kΩ / 15 kΩ con capacitor de 100 nF en cada entrada analógica. El diagrama de cableado y el esquemático salen de la misma lista de conexiones, y `generar_diseno_v1.py` se detiene si alguno de los dos dibujos no coincide con ella.
+
+Diferencias con el prototipo actual que el firmware tiene que absorber al pasar a esta placa:
+
+- La turbidez pasa de GPIO 35 a GPIO 32.
+- Con los divisores, el ESP32 ve el 60 % del voltaje del sensor: hay que multiplicar las lecturas por 1.667 o volver a calibrar pH y turbidez.
+- Los motores, los LEDs, el pulsador y el DHT11 todavía no tienen código.
 
 ## Cómo cargar el programa del robot
 
@@ -86,9 +101,10 @@ El `.env` de este repositorio solo trae la URL y la llave publicable de Supabase
 
 ## Cómo regenerar los documentos
 
-El Booklet, el diagrama y la filmina del equipo salen de un script. Para corregir un texto, se edita `docs/fuentes/generar_documentos.py` y se corre desde la raíz del repositorio (en Windows, por las fuentes):
+Todo sale de dos scripts. Para corregir un texto o una conexión, se edita el script y se corre desde la raíz del repositorio (en Windows, por las fuentes). Primero el diseño V1.0, porque el Booklet usa sus imágenes:
 
 ```
 pip install reportlab pymupdf pillow
+python docs/fuentes/generar_diseno_v1.py
 python docs/fuentes/generar_documentos.py
 ```
